@@ -13,16 +13,16 @@ module.exports = function(RED) {
 
     node.on("input", function (msg, send, done) {
       RED.util.evaluateNodeProperty(cfg.property || 'payload', cfg.propertyType || 'msg', node, msg, (err,content) => {
-        if ( err ) {
-          msg.error = err
-          done("Failed finding property", msg)
+        if ( err || (content === undefined)) {
+          msg.error = err || "value undefined"
+          node.error("Property value not defined", msg)
           return;
         }
 
         RED.util.evaluateNodeProperty(cfg.config, cfg.configType, node, msg, (err, uggCfg) => {
-          if (err) {
-            msg.error = err
-            done("Failed finding configuration", msg)
+          if (err || (uggCfg === undefined)) {
+            msg.error = err || "config undefined"
+            node.error("Configuration was undefined", msg)
             return;
           }
 
@@ -30,7 +30,7 @@ module.exports = function(RED) {
 
           if (result.error) {
             msg.error = result.error
-            done("ugly error occurred", msg)
+            node.error("Error occurred", msg)
           } else {
             // if result object consists of a single key called 'code' then return its 
             // value as payload, else return the entire result object.
