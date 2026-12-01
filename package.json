@@ -2,7 +2,7 @@
   "name" : "@gregoriusrippenstein/node-red-contrib-uglifyjs",
   "version": "0.0.9",
   "dependencies": {
-    "uglify-js": "^3.17.4",
+    "uglify-js": "^3.19.3",
     "clean-css": "^5.3.3"
   },
 
